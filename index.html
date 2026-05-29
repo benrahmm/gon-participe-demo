@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GON Participe - Démo POC GovTech</title>
+  <style>
+    :root {
+      --navy: #07172f;
+      --navy-2: #0f294d;
+      --blue: #244d78;
+      --sand: #f5efe3;
+      --sand-2: #fbf8f1;
+      --gold: #d8a72e;
+      --gold-soft: #fff4cf;
+      --green: #1f8f65;
+      --green-soft: #e9f7f0;
+      --red: #bd4b43;
+      --red-soft: #fff0ef;
+      --orange: #c97823;
+      --orange-soft: #fff5e8;
+      --ink: #152235;
+      --muted: #66758a;
+      --line: #dfe5ee;
+      --white: #ffffff;
+      --shadow: 0 16px 38px rgba(7, 23, 47, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(216, 167, 46, 0.16), transparent 26rem),
+        linear-gradient(180deg, #ffffff 0%, var(--sand-2) 54%, #ffffff 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.58;
+      transform: none;
+      box-shadow: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(223, 229, 238, 0.94);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      max-width: 1480px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 250px;
+      min-width: min(320px, 42vw);
+    }
+
+    .brand-mark {
+      width: 74px;
+      height: 56px;
+      border-radius: var(--radius);
+      display: block;
+      object-fit: contain;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(216, 167, 46, 0.16);
+    }
+
+    .brand-title {
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      border: 0;
+      border-radius: var(--radius);
+      padding: 9px 11px;
+      color: var(--blue);
+      background: transparent;
+      font-size: 14px;
+      font-weight: 780;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--navy);
+      background: var(--sand);
+    }
+
+    .poc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #eadfc9;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #4a3710;
+      background: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .poc-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    main {
+      min-height: calc(100vh - 72px);
+    }
+
+    .section {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 42px 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+      gap: 28px;
+      align-items: stretch;
+      padding-top: 48px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #eadfc9;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--navy);
+      background: var(--sand);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(216, 167, 46, 0.17);
+    }
+
+    h1 {
+      margin: 18px 0 14px;
+      color: var(--navy);
+      font-size: clamp(42px, 7vw, 66px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 13px;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: #37475d;
+      font-size: 18px;
+      line-height: 1.58;
+    }
+
+    .quiet {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .message-strip {
+      margin: 24px 0;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 15px 16px;
+      color: #4a3710;
+      background: #fff8e7;
+      font-weight: 760;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 11px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--navy);
+      background: var(--white);
+      font-weight: 850;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(7, 23, 47, 0.12);
+    }
+
+    .btn.primary {
+      color: #17120a;
+      background: var(--gold);
+      box-shadow: 0 12px 26px rgba(216, 167, 46, 0.26);
+    }
+
+    .btn.dark {
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .btn.secondary {
+      border-color: var(--line);
+      color: var(--blue);
+      background: var(--white);
+    }
+
+    .btn.ghost {
+      border-color: transparent;
+      color: var(--blue);
+      background: transparent;
+    }
+
+    .btn.small {
+      min-height: 34px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .panel,
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .card {
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(7, 23, 47, 0.07);
+    }
+
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .journey-card {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 13px;
+      align-items: start;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .step-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      background: var(--sand);
+      font-weight: 900;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.admin-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .grid.admin-layout.one-col {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .grid.admin-layout > *,
+    .split > *,
+    .panel,
+    .card {
+      min-width: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.75fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status-pill,
+    .risk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 880;
+      white-space: nowrap;
+    }
+
+    .status-pill::before,
+    .risk-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .status-done,
+    .status-ok,
+    .risk-low {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .status-current,
+    .status-info,
+    .risk-medium {
+      color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .status-upcoming {
+      color: var(--muted);
+      background: #f1f4f8;
+    }
+
+    .status-danger,
+    .risk-high {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .question-card {
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8edf5;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), #f2d06d);
+      transition: width 0.25s ease;
+    }
+
+    .answer-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      text-align: left;
+      color: var(--ink);
+      background: var(--white);
+      font-weight: 780;
+      transition: 0.16s ease;
+    }
+
+    .answer-btn:hover {
+      border-color: var(--gold);
+      background: #fffbf0;
+      transform: translateY(-1px);
+    }
+
+    .result-box {
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: #f7fafc;
+    }
+
+    .result-box.ok {
+      border-color: #bfe8d3;
+      background: var(--green-soft);
+    }
+
+    .result-box.missing {
+      border-color: #f0d2a5;
+      background: var(--orange-soft);
+    }
+
+    .result-box.blocked {
+      border-color: #f0c0bc;
+      background: var(--red-soft);
+    }
+
+    .legal-list,
+    .plain-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #3d4c61;
+      line-height: 1.55;
+    }
+
+    .legal-list li,
+    .plain-list li {
+      margin: 7px 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    .field-label {
+      color: #314158;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      color: var(--ink);
+      background: var(--white);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(216, 167, 46, 0.18);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: #fff;
+      color: #33445b;
+      line-height: 1.4;
+    }
+
+    .check-row input {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--gold);
+    }
+
+    .sticky-side {
+      position: sticky;
+      top: 92px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title-row h3 {
+      margin: 0;
+    }
+
+    .panel-tools {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      min-width: 34px;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--blue);
+      background: #fff;
+      font-weight: 900;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      color: var(--navy);
+      background: #fffaf0;
+    }
+
+    .admin-notification-panel {
+      overflow: hidden;
+    }
+
+    .admin-notification-panel.docked {
+      margin-top: 16px;
+    }
+
+    .completion-number {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 12px 0;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .completion-number span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .missing-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .missing-item {
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      color: #62420d;
+      background: #fff4dc;
+      font-size: 13px;
+      font-weight: 740;
+    }
+
+    .ai-box {
+      margin-top: 16px;
+      border: 1px solid #dbe5f0;
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #f8fbff;
+    }
+
+    .ai-output {
+      margin-top: 12px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px;
+      color: #253951;
+      background: #ffffff;
+      line-height: 1.55;
+    }
+
+    .notice {
+      border: 1px solid #d7e1ee;
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      color: #34455b;
+      background: #f7fafc;
+      line-height: 1.48;
+    }
+
+    .notice.warning {
+      border-color: #f1d6a7;
+      color: #60410d;
+      background: #fff7e8;
+    }
+
+    .notice.danger {
+      border-color: #edc3c0;
+      color: #6c2722;
+      background: #fff2f1;
+    }
+
+    .confirm-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      background: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--navy);
+      font-size: 23px;
+      line-height: 1.15;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 35px;
+      width: 2px;
+      height: calc(100% + 10px);
+      background: var(--line);
+    }
+
+    .timeline-dot {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      z-index: 1;
+    }
+
+    .timeline-item.done .timeline-dot {
+      border-color: var(--green);
+      color: #fff;
+      background: var(--green);
+    }
+
+    .timeline-item.current .timeline-dot {
+      border-color: var(--gold);
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .timeline-body {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px;
+      background: #fff;
+    }
+
+    .timeline-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .notifications {
+      display: grid;
+      gap: 10px;
+      max-height: 510px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .notification {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fff;
+    }
+
+    .notification strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .notification .date {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(7, 23, 47, 0.06);
+    }
+
+    .kpi-card .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 880;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-card .value {
+      margin-top: 8px;
+      color: var(--navy);
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .kpi-card .hint {
+      margin-top: 8px;
+      color: #485970;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .status-bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 34px;
+      gap: 10px;
+      align-items: center;
+      color: #405169;
+      font-size: 14px;
+      font-weight: 760;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e8edf5;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 890px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 11px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: #35465d;
+      background: #f5f7fb;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tr.active td {
+      background: #fffaf0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-field {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fff;
+    }
+
+    .detail-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-field span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 880;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      padding: 6px 9px;
+      color: #304158;
+      background: #eef3f8;
+      font-size: 12px;
+      font-weight: 820;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .history {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-item {
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      background: #fffaf0;
+      color: #405169;
+      line-height: 1.4;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .trust-card {
+      min-height: 130px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      background: #fff;
+    }
+
+    .trust-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(7, 23, 47, 0.52);
+    }
+
+    .modal {
+      width: min(620px, 100%);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      width: min(420px, calc(100vw - 36px));
+      border: 1px solid #d7e1ee;
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      color: #253951;
+      background: #fff;
+      box-shadow: var(--shadow);
+      line-height: 1.45;
+      font-weight: 720;
+    }
+
+    .empty-state {
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 22px;
+      color: var(--muted);
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    footer {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .split,
+      .grid.admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid,
+      .confirm-grid,
+      .trust-grid,
+      .grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sticky-side {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 64px;
+        height: 50px;
+      }
+
+      .nav-actions {
+        justify-content: flex-start;
+      }
+
+      .section {
+        padding: 30px 16px;
+      }
+
+      .hero {
+        padding-top: 30px;
+      }
+
+      .form-grid,
+      .grid.two,
+      .kpi-grid,
+      .confirm-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="nav" aria-label="Navigation principale">
+      <div class="brand">
+        <img class="brand-mark" src="assets/participation-citoyenne-logo.jpeg" alt="Participation citoyenne" />
+        <div>
+          <div class="brand-title">GON Participe</div>
+          <div class="brand-subtitle">De la contribution citoyenne au dossier suivi</div>
+        </div>
+      </div>
+      <div class="nav-actions" id="navActions"></div>
+    </nav>
+  </div>
+
+  <main id="app"></main>
+  <footer>
+    Démo POC sans backend réel. Les données, notifications, statuts, risques de doublon et délais sont simulés pour illustrer un parcours de pitch GovTech.
+  </footer>
+
+  <script>
+    const todayLabel = "25 mai 2026";
+
+    const questions = {
+      citizen: [
+        {
+          key: "region",
+          text: "Résidez-vous dans la Région Guelmim-Oued Noun ou y exercez-vous une activité économique, commerciale ou professionnelle ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" }
+          ]
+        },
+        {
+          key: "electoral",
+          text: "Êtes-vous inscrit sur les listes électorales générales ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        },
+        {
+          key: "directInterest",
+          text: "Votre pétition concerne-t-elle un intérêt direct et commun à plusieurs citoyens ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        },
+        {
+          key: "signatures",
+          text: "Disposez-vous ou prévoyez-vous de réunir au moins 600 signatures d'électeurs de la région ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Pas encore", value: "later" },
+            { label: "Non", value: "no" }
+          ]
+        }
+      ],
+      association: [
+        {
+          key: "threeYears",
+          text: "Votre association est-elle constituée légalement au Maroc depuis plus de trois ans ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        },
+        {
+          key: "democratic",
+          text: "Votre association fonctionne-t-elle selon ses statuts et des principes démocratiques ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        },
+        {
+          key: "compliance",
+          text: "Votre association est-elle en conformité avec les lois et règlements en vigueur ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        },
+        {
+          key: "regionalOffice",
+          text: "Le siège ou une antenne de l'association est-il situé dans la Région Guelmim-Oued Noun ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" }
+          ]
+        },
+        {
+          key: "linkedActivity",
+          text: "L'activité de l'association est-elle liée au sujet de la pétition ?",
+          answers: [
+            { label: "Oui", value: "yes" },
+            { label: "Non", value: "no" },
+            { label: "Je ne sais pas", value: "unknown" }
+          ]
+        }
+      ]
+    };
+
+    const topicOptions = [
+      "Transport",
+      "Routes",
+      "Eau",
+      "Santé",
+      "Formation",
+      "Emploi",
+      "Services publics",
+      "Développement économique",
+      "Autre"
+    ];
+
+    const workflowSteps = [
+      "Dossier reçu",
+      "Pré-vérification",
+      "Compléments demandés",
+      "Recevabilité",
+      "Instruction",
+      "Décision",
+      "Réponse formelle"
+    ];
+
+    const state = {
+      view: "home",
+      applicantType: null,
+      eligibility: {
+        step: 0,
+        answers: {},
+        result: null
+      },
+      form: createInitialForm(),
+      aiInput: "Le transport entre ma commune et Guelmim est insuffisant et plusieurs habitants sont concernés.",
+      aiOutput: "",
+      submittedCaseNumber: "GP-2026-014",
+      trackingInput: "GP-2026-014",
+      selectedCase: "GP-2026-014",
+      adminNotificationsOpen: true,
+      adminNotificationsDocked: false,
+      complementModal: false,
+      complement: {
+        type: "Liste des signatures",
+        message: "Merci de transmettre la liste des signatures consolidée afin de poursuivre la pré-vérification administrative."
+      },
+      toast: "",
+      citizenNotifications: [
+        {
+          date: "25 mai 2026",
+          title: "Votre dossier a bien été reçu.",
+          text: "Le numéro de suivi GP-2026-014 est disponible pour consulter l'avancement."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Votre dossier est en cours de pré-vérification.",
+          text: "Un agent contrôle la complétude et l'orientation du dossier."
+        },
+        {
+          date: "Exemple POC",
+          title: "Votre dossier est passé en instruction.",
+          text: "Le service responsable analyse désormais le fond de la demande."
+        },
+        {
+          date: "Exemple POC",
+          title: "Une réponse formelle a été publiée.",
+          text: "La réponse est disponible dans votre espace de suivi."
+        }
+      ],
+      adminNotifications: [
+        {
+          date: "25 mai 2026",
+          title: "Nouveau dossier reçu",
+          text: "GP-2026-014 nécessite une pré-vérification avant recevabilité."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Dossier incomplet",
+          text: "GP-2026-016 doit recevoir une liste des signatures et un justificatif d'identité."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Deadline proche",
+          text: "Deux dossiers de la file Mobilité / Transport arrivent à échéance sous J+3."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Dossier sans responsable",
+          text: "Un dossier Routes attend une assignation à un service et à un agent."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Risque doublon signalé",
+          text: "GP-2026-016 présente une similarité de sujet et de commune avec un dossier existant."
+        },
+        {
+          date: "25 mai 2026",
+          title: "Réponse formelle en attente",
+          text: "Une réponse validée doit encore être publiée au déposant."
+        }
+      ]
+    };
+
+    let cases = [
+      {
+        number: "GP-2026-014",
+        type: "citoyen",
+        depositor: "Amina El Fassi",
+        email: "amina@example.ma",
+        phone: "+212 6 12 34 56 78",
+        subject: "Transport rural",
+        topic: "Transport",
+        commune: "Guelmim",
+        description: "Demande d'inscription à l'ordre du jour d'un point relatif à l'amélioration de la desserte de transport entre la commune concernée et la ville de Guelmim.",
+        completion: 80,
+        risk: "faible",
+        riskReasons: [
+          "Pièces principales présentes",
+          "Objet cohérent avec le sujet transport",
+          "Pas de rejet automatique, signalement uniquement consultatif"
+        ],
+        status: "pré-vérification",
+        service: "Mobilité / Transport",
+        agent: "A. El Mansouri",
+        deadline: "J+5",
+        dateDepot: "25 mai 2026",
+        documents: ["Projet de liste des signatures", "Justificatif d'identité", "Description détaillée"],
+        missing: ["Liste des signatures consolidée"],
+        history: [
+          { date: "25 mai 2026 09:15", text: "Dossier reçu via le parcours citoyen." },
+          { date: "25 mai 2026 09:17", text: "Contrôle automatique de complétude indicatif: 80%." },
+          { date: "25 mai 2026 10:02", text: "Dossier orienté vers Mobilité / Transport pour pré-vérification." }
+        ],
+        notes: "Vérifier la liste définitive des signataires et la commune concernée."
+      },
+      {
+        number: "GP-2026-015",
+        type: "association",
+        depositor: "Association Oasis Solidaire",
+        email: "contact@oasis-solidaire.ma",
+        phone: "+212 6 98 76 54 32",
+        subject: "Accès à l'eau",
+        topic: "Eau",
+        commune: "Assa",
+        description: "Pétition relative à l'amélioration de l'accès à l'eau dans plusieurs douars de la province.",
+        completion: 100,
+        risk: "faible",
+        riskReasons: [
+          "Statuts fournis",
+          "Justificatif de siège fourni",
+          "Activité déclarée liée au sujet"
+        ],
+        status: "recevabilité",
+        service: "Infrastructures",
+        agent: "S. Rahmani",
+        deadline: "J+3",
+        dateDepot: "24 mai 2026",
+        documents: ["Statuts de l'association", "Justificatif de siège", "Liste des signatures", "Note de contexte"],
+        missing: [],
+        history: [
+          { date: "24 mai 2026 11:31", text: "Dossier association reçu." },
+          { date: "24 mai 2026 14:20", text: "Dossier marqué comme complet." },
+          { date: "25 mai 2026 09:00", text: "Envoyé à l'étape de recevabilité." }
+        ],
+        notes: "Dossier prioritaire pour examen de recevabilité."
+      },
+      {
+        number: "GP-2026-016",
+        type: "citoyen",
+        depositor: "Youssef Amghar",
+        email: "youssef@example.ma",
+        phone: "+212 6 22 45 88 10",
+        subject: "Route dégradée",
+        topic: "Routes",
+        commune: "Sidi Ifni",
+        description: "Le texte initial est court et nécessite une clarification du périmètre et des signataires.",
+        completion: 45,
+        risk: "moyen",
+        riskReasons: [
+          "Objet similaire à un dossier récent",
+          "Même commune et même sujet",
+          "Pièces jointes manquantes",
+          "Texte trop court pour instruire le fond"
+        ],
+        status: "compléments demandés",
+        service: "Voirie",
+        agent: "Non assigné",
+        deadline: "J+7",
+        dateDepot: "23 mai 2026",
+        documents: ["Description initiale"],
+        missing: ["Liste des signatures", "Commune concernée détaillée", "Justificatif d'identité"],
+        history: [
+          { date: "23 mai 2026 16:42", text: "Dossier reçu." },
+          { date: "24 mai 2026 10:10", text: "Risque doublon/spam signalé à l'agent pour modération humaine." },
+          { date: "24 mai 2026 10:18", text: "Compléments demandés au déposant." }
+        ],
+        notes: "Ne pas rejeter automatiquement. Vérifier la similarité avec GP-2026-011."
+      }
+    ];
+
+    function createInitialForm(type = "citoyen") {
+      return {
+        type,
+        name: "",
+        email: "",
+        phone: "",
+        commune: "",
+        object: "",
+        topic: "Transport",
+        description: "",
+        consent: false,
+        docs: {
+          signatures: false,
+          identity: false,
+          statutes: false,
+          office: false,
+          other: false
+        }
+      };
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showToast(message) {
+      state.toast = message;
+      render();
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        state.toast = "";
+        render();
+      }, 3400);
+    }
+
+    function setView(view) {
+      state.view = view;
+      state.complementModal = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function startEligibility(type) {
+      state.applicantType = type;
+      state.form = createInitialForm(type === "association" ? "association" : "citoyen");
+      state.eligibility = { step: 0, answers: {}, result: null };
+      setView("eligibility");
+    }
+
+    function answerEligibility(value) {
+      const list = questions[state.applicantType];
+      const current = list[state.eligibility.step];
+      state.eligibility.answers[current.key] = value;
+      if (state.eligibility.step < list.length - 1) {
+        state.eligibility.step += 1;
+      } else {
+        state.eligibility.result = computeEligibilityResult();
+      }
+      render();
+    }
+
+    function previousQuestion() {
+      if (state.eligibility.result) {
+        state.eligibility.result = null;
+        return render();
+      }
+      state.eligibility.step = Math.max(0, state.eligibility.step - 1);
+      render();
+    }
+
+    function computeEligibilityResult() {
+      const answers = state.eligibility.answers;
+      if (state.applicantType === "citizen") {
+        const blockers = [
+          answers.region === "no",
+          answers.electoral === "no",
+          answers.directInterest === "no",
+          answers.signatures === "no"
+        ].some(Boolean);
+        const missing = [
+          answers.electoral === "unknown",
+          answers.directInterest === "unknown",
+          answers.signatures === "later"
+        ].some(Boolean);
+
+        if (blockers) {
+          return {
+            level: "blocked",
+            title: "Votre demande ne semble pas correspondre à une pétition recevable.",
+            text: "Vous pouvez toutefois déposer une suggestion ou demander une orientation afin d'identifier le bon canal administratif."
+          };
+        }
+
+        if (missing) {
+          return {
+            level: "missing",
+            title: "Votre dossier nécessite des compléments avant dépôt.",
+            text: "La plateforme peut vous guider pour consolider les signatures, vérifier l'inscription électorale ou clarifier l'intérêt direct et commun."
+          };
+        }
+
+        return {
+          level: "ok",
+          title: "Vous semblez éligible pour préparer une pétition citoyenne.",
+          text: "Vous pouvez passer à la préparation du dossier avec les pièces et informations attendues."
+        };
+      }
+
+      const blockers = [
+        answers.threeYears === "no",
+        answers.democratic === "no",
+        answers.compliance === "no",
+        answers.regionalOffice === "no",
+        answers.linkedActivity === "no"
+      ].some(Boolean);
+      const missing = [
+        answers.threeYears === "unknown",
+        answers.democratic === "unknown",
+        answers.compliance === "unknown",
+        answers.linkedActivity === "unknown"
+      ].some(Boolean);
+
+      if (blockers) {
+        return {
+          level: "blocked",
+          title: "Votre demande peut être réorientée vers une suggestion ou une demande d'information.",
+          text: "Certaines conditions légales de dépôt par une association ne semblent pas réunies à ce stade."
+        };
+      }
+
+      if (missing) {
+        return {
+          level: "missing",
+          title: "Des informations doivent être complétées avant dépôt.",
+          text: "La plateforme vous aide à identifier les justificatifs nécessaires avant transmission à l'administration."
+        };
+      }
+
+      return {
+        level: "ok",
+        title: "Votre association semble éligible pour préparer une pétition.",
+        text: "Vous pouvez constituer un dossier structuré avec statuts, justificatif de siège et lien avec le sujet."
+      };
+    }
+
+    function setField(field, value) {
+      state.form[field] = value;
+      if (field === "type") {
+        render();
+        return;
+      }
+      syncPrepareProgress();
+    }
+
+    function setDoc(doc, value) {
+      state.form.docs[doc] = value;
+      syncPrepareProgress();
+    }
+
+    function syncPrepareProgress() {
+      const completeness = getCompleteness();
+      const percent = document.getElementById("completionPercent");
+      const raw = document.getElementById("completionRaw");
+      const fill = document.getElementById("completionFill");
+      const missing = document.getElementById("missingList");
+      const submit = document.getElementById("submitDossierBtn");
+      if (percent) percent.innerHTML = `${completeness.percent}% <span>niveau indicatif</span>`;
+      if (raw) raw.textContent = `Score réel simulé: ${completeness.raw}%. L'administration garde la décision finale.`;
+      if (fill) fill.style.width = `${completeness.percent}%`;
+      if (missing) {
+        missing.innerHTML = completeness.missing.length
+          ? completeness.missing.map((item) => `<div class="missing-item">${escapeHtml(item)}</div>`).join("")
+          : `<div class="notice">Aucun élément manquant détecté dans cette simulation.</div>`;
+      }
+      if (submit) submit.disabled = !state.form.consent;
+    }
+
+    function fillDemoForm() {
+      const association = state.form.type === "association";
+      state.form = {
+        type: association ? "association" : "citoyen",
+        name: association ? "Association Oasis Solidaire" : "Amina El Fassi",
+        email: association ? "contact@oasis-solidaire.ma" : "amina@example.ma",
+        phone: association ? "+212 6 98 76 54 32" : "+212 6 12 34 56 78",
+        commune: association ? "Assa" : "Guelmim",
+        object: association ? "Amélioration de l'accès à l'eau" : "Amélioration du transport rural vers Guelmim",
+        topic: association ? "Eau" : "Transport",
+        description: "La présente pétition vise à demander l'inscription à l'ordre du jour du Conseil régional d'un point relatif à l'amélioration de la desserte de transport entre la commune concernée et la ville de Guelmim, en raison de son impact sur l'accès aux services publics, à l'emploi et à la formation.",
+        consent: false,
+        docs: {
+          signatures: true,
+          identity: !association,
+          statutes: association,
+          office: association,
+          other: true
+        }
+      };
+      showToast("Exemple de dossier chargé. La clause de consentement reste volontairement à cocher.");
+    }
+
+    function generateAiText() {
+      const source = state.aiInput.trim() || "Le transport entre ma commune et Guelmim est insuffisant et plusieurs habitants sont concernés.";
+      const commune = state.form.commune || "la commune concernée";
+      if (source.toLowerCase().includes("eau")) {
+        state.aiOutput = "La présente pétition vise à demander l'inscription à l'ordre du jour du Conseil régional d'un point relatif à l'amélioration de l'accès à l'eau dans " + commune + ", compte tenu de son impact sur les conditions de vie, la santé publique et le développement local.";
+      } else if (source.toLowerCase().includes("route")) {
+        state.aiOutput = "La présente pétition vise à demander l'inscription à l'ordre du jour du Conseil régional d'un point relatif à la réhabilitation de la route concernée dans " + commune + ", afin d'améliorer la sécurité, l'accès aux services publics et la mobilité des habitants.";
+      } else {
+        state.aiOutput = "La présente pétition vise à demander l'inscription à l'ordre du jour du Conseil régional d'un point relatif à l'amélioration de la desserte de transport entre " + commune + " et la ville de Guelmim, en raison de son impact sur l'accès aux services publics, à l'emploi et à la formation.";
+      }
+      render();
+    }
+
+    function acceptAiText() {
+      state.form.description = state.aiOutput;
+      state.aiOutput = "";
+      showToast("Reformulation ajoutée à la description. Vous pouvez encore la modifier avant dépôt.");
+    }
+
+    function refuseAiText() {
+      state.aiOutput = "";
+      showToast("Reformulation ignorée. Le dossier n'est jamais envoyé automatiquement par l'aide à la rédaction.");
+    }
+
+    function getCompleteness() {
+      const form = state.form;
+      const requirements = [
+        ["Type de déposant", form.type],
+        ["Nom complet ou nom de l'association", form.name],
+        ["Email", form.email],
+        ["Téléphone", form.phone],
+        ["Commune concernée", form.commune],
+        ["Objet de la pétition", form.object],
+        ["Sujet principal", form.topic],
+        ["Description de la demande", form.description],
+        ["Liste des signatures", form.docs.signatures]
+      ];
+
+      if (form.type === "association") {
+        requirements.push(["Statuts de l'association", form.docs.statutes]);
+        requirements.push(["Justificatif de siège ou antenne", form.docs.office]);
+      } else {
+        requirements.push(["Document d'identité ou justificatif", form.docs.identity]);
+      }
+
+      const completed = requirements.filter(([, value]) => Boolean(value)).length;
+      const ratio = completed / requirements.length;
+      const percent = ratio >= 1 ? 100 : Math.max(25, Math.ceil(ratio * 4) * 25);
+      return {
+        percent,
+        raw: Math.round(ratio * 100),
+        missing: requirements.filter(([, value]) => !value).map(([label]) => label)
+      };
+    }
+
+    function submitDossier() {
+      const completeness = getCompleteness();
+      if (!state.form.consent) {
+        showToast("La clause de consentement est obligatoire avant la soumission simulée.");
+        return;
+      }
+
+      const docLabels = [];
+      if (state.form.docs.signatures) docLabels.push("Liste des signatures");
+      if (state.form.docs.identity) docLabels.push("Document d'identité ou justificatif");
+      if (state.form.docs.statutes) docLabels.push("Statuts de l'association");
+      if (state.form.docs.office) docLabels.push("Justificatif de siège ou antenne");
+      if (state.form.docs.other) docLabels.push("Autre document");
+
+      const updatedCase = {
+        ...cases.find((item) => item.number === state.submittedCaseNumber),
+        type: state.form.type,
+        depositor: state.form.name || "Déposant non renseigné",
+        email: state.form.email || "Non renseigné",
+        phone: state.form.phone || "Non renseigné",
+        subject: state.form.object || "Objet à compléter",
+        topic: state.form.topic,
+        commune: state.form.commune || "Commune à compléter",
+        description: state.form.description || "Description à compléter",
+        completion: completeness.percent,
+        status: "pré-vérification",
+        dateDepot: todayLabel,
+        documents: docLabels.length ? docLabels : ["Aucun document simulé"],
+        missing: completeness.missing,
+        history: [
+          { date: "25 mai 2026 11:02", text: "Dossier soumis depuis le parcours guidé." },
+          { date: "25 mai 2026 11:02", text: "Consentement loi 08-09 enregistré dans la démo." },
+          { date: "25 mai 2026 11:03", text: "Niveau de complétude indicatif: " + completeness.percent + "%." }
+        ],
+        notes: completeness.missing.length ? "Prévoir une demande de complément si les pièces manquantes ne sont pas fournies." : "Dossier complet au dépôt."
+      };
+
+      cases = cases.map((item) => item.number === state.submittedCaseNumber ? updatedCase : item);
+      state.selectedCase = state.submittedCaseNumber;
+      state.citizenNotifications.unshift({
+        date: todayLabel,
+        title: "Votre dossier a été reçu.",
+        text: "Vous recevrez une notification à chaque changement de statut du dossier " + state.submittedCaseNumber + "."
+      });
+      state.adminNotifications.unshift({
+        date: todayLabel,
+        title: "Dossier citoyen déposé",
+        text: state.submittedCaseNumber + " apparaît dans la file de pré-vérification avec une complétude de " + completeness.percent + "%."
+      });
+      setView("confirmation");
+    }
+
+    function findCase(number = state.trackingInput) {
+      return cases.find((item) => item.number.toLowerCase() === String(number).trim().toLowerCase());
+    }
+
+    function updateTrackingInput(value) {
+      state.trackingInput = value;
+    }
+
+    function workflowIndex(status) {
+      const normalized = String(status).toLowerCase();
+      if (normalized.includes("réponse") || normalized.includes("clôturé")) return 6;
+      if (normalized.includes("décision") || normalized.includes("non recevable")) return 5;
+      if (normalized.includes("instruction")) return 4;
+      if (normalized.includes("recevabilité")) return 3;
+      if (normalized.includes("complément")) return 2;
+      if (normalized.includes("pré")) return 1;
+      return 0;
+    }
+
+    function selectCase(number) {
+      state.selectedCase = number;
+      render();
+    }
+
+    function selectedCase() {
+      return cases.find((item) => item.number === state.selectedCase) || cases[0];
+    }
+
+    function openComplementModal() {
+      const dossier = selectedCase();
+      state.complement = {
+        type: dossier.type === "association" ? "Statuts de l'association" : "Liste des signatures",
+        message: dossier.missing[0]
+          ? "Merci de transmettre le complément suivant afin de poursuivre l'instruction: " + dossier.missing[0] + "."
+          : "Merci de transmettre la précision demandée afin de poursuivre l'instruction du dossier."
+      };
+      state.complementModal = true;
+      render();
+    }
+
+    function closeComplementModal() {
+      state.complementModal = false;
+      render();
+    }
+
+    function setComplement(field, value) {
+      state.complement[field] = value;
+    }
+
+    function sendComplementRequest() {
+      const dossier = selectedCase();
+      cases = cases.map((item) => {
+        if (item.number !== dossier.number) return item;
+        const missing = item.missing.includes(state.complement.type) ? item.missing : [state.complement.type, ...item.missing];
+        return {
+          ...item,
+          status: "compléments demandés",
+          missing,
+          history: [
+            { date: "25 mai 2026 11:18", text: "Complément demandé: " + state.complement.type + "." },
+            ...item.history
+          ],
+          notes: state.complement.message
+        };
+      });
+      state.citizenNotifications.unshift({
+        date: todayLabel,
+        title: "Une pièce complémentaire est demandée.",
+        text: state.complement.message
+      });
+      state.adminNotifications.unshift({
+        date: todayLabel,
+        title: "Notification envoyée au déposant",
+        text: "Demande de complément transmise pour " + dossier.number + "."
+      });
+      state.complementModal = false;
+      showToast("Demande de complément envoyée et notification citoyenne ajoutée.");
+    }
+
+    function adminAction(action) {
+      const dossier = selectedCase();
+      const changes = {
+        complete: {
+          status: "complet",
+          completion: 100,
+          missing: [],
+          text: "Dossier marqué comme complet."
+        },
+        eligibility: {
+          status: "recevabilité",
+          text: "Dossier envoyé à l'étape de recevabilité."
+        },
+        reject: {
+          status: "non recevable",
+          text: "Dossier déclaré non recevable après examen humain."
+        },
+        instruction: {
+          status: "instruction",
+          text: "Dossier envoyé en instruction."
+        },
+        assign: {
+          service: dossier.topic === "Transport" ? "Mobilité / Transport" : dossier.topic === "Routes" ? "Voirie" : "Infrastructures",
+          agent: "A. El Mansouri",
+          text: "Dossier assigné à un service et à un agent responsable."
+        },
+        response: {
+          status: "réponse formelle",
+          text: "Réponse formelle en préparation."
+        },
+        close: {
+          status: "clôturé",
+          text: "Dossier clôturé avec traçabilité de la décision."
+        }
+      };
+      const change = changes[action];
+      cases = cases.map((item) => {
+        if (item.number !== dossier.number) return item;
+        return {
+          ...item,
+          ...change,
+          history: [
+            { date: "25 mai 2026 11:24", text: change.text },
+            ...item.history
+          ]
+        };
+      });
+      state.citizenNotifications.unshift({
+        date: todayLabel,
+        title: "Changement de statut",
+        text: dossier.number + " : " + change.text
+      });
+      state.adminNotifications.unshift({
+        date: todayLabel,
+        title: "Workflow mis à jour",
+        text: dossier.number + " : " + change.text
+      });
+      showToast(change.text);
+    }
+
+    function closeAdminNotifications() {
+      state.adminNotificationsOpen = false;
+      render();
+    }
+
+    function showAdminNotifications(position = "side") {
+      state.adminNotificationsOpen = true;
+      state.adminNotificationsDocked = position === "bottom";
+      render();
+    }
+
+    function moveAdminNotificationsDown() {
+      showAdminNotifications("bottom");
+    }
+
+    function moveAdminNotificationsSide() {
+      showAdminNotifications("side");
+    }
+
+    function renderNav() {
+      const items = [
+        ["home", "Accueil"],
+        ["eligibility", "Éligibilité"],
+        ["track", "Suivi dossier"],
+        ["admin", "Administration"],
+        ["trust", "Confiance"]
+      ];
+      document.getElementById("navActions").innerHTML = `
+        ${items.map(([view, label]) => `
+          <button class="nav-link ${state.view === view ? "active" : ""}" onclick="setView('${view}')">${label}</button>
+        `).join("")}
+        <span class="poc-badge">Démo POC - données simulées</span>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const app = document.getElementById("app");
+      const views = {
+        home: renderHome,
+        eligibility: renderEligibility,
+        prepare: renderPrepare,
+        confirmation: renderConfirmation,
+        track: renderTrack,
+        admin: renderAdmin,
+        trust: renderTrust
+      };
+      app.innerHTML = (views[state.view] || renderHome)();
+      if (state.toast) {
+        app.insertAdjacentHTML("beforeend", `<div class="toast">${escapeHtml(state.toast)}</div>`);
+      }
+    }
+
+    function renderHome() {
+      return `
+        <section class="section hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Région Guelmim-Oued Noun - E-participation augmentée</span>
+            <h1>GON Participe</h1>
+            <div class="message-strip">
+              Bienvenue dans l'espace de participation citoyenne. Nous croyons que chaque citoyen a un rôle à jouer dans la construction de l'avenir de la région.<br />
+              Participez à la prise de décision et proposez vos idées pour contribuer au développement de votre région.
+            </div>
+            <p class="lead">Vérifiez votre éligibilité, déposez votre pétition et suivez son traitement.</p>
+            <div class="message-strip">
+              La plateforme vous guide étape par étape. Les décisions de recevabilité restent prises par l'administration compétente.
+            </div>
+            <div class="actions">
+              <button class="btn primary" onclick="startEligibility('citizen')">Je suis citoyen</button>
+              <button class="btn dark" onclick="startEligibility('association')">Je représente une association</button>
+              <button class="btn secondary" onclick="setView('track')">Suivre mon dossier</button>
+              <button class="btn ghost" onclick="setView('admin')">Accès administration</button>
+            </div>
+          </div>
+          <div class="panel hero-panel">
+            <div class="journey-card">
+              <div class="step-mark">1</div>
+              <div>
+                <h3>Pré-diagnostic légal</h3>
+                <p class="quiet">Les conditions de la loi organique n° 111.14 sont transformées en questions simples.</p>
+              </div>
+            </div>
+            <div class="journey-card">
+              <div class="step-mark">2</div>
+              <div>
+                <h3>Dossier guidé</h3>
+                <p class="quiet">Le déposant voit les pièces manquantes, la complétude et la clause loi 08-09 avant soumission.</p>
+              </div>
+            </div>
+            <div class="journey-card">
+              <div class="step-mark">3</div>
+              <div>
+                <h3>Workflow administratif</h3>
+                <p class="quiet">L'administration suit les dossiers, demande des compléments, trace les actions et pilote les délais.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="grid three">
+            <div class="card">
+              <h3>Le site actuel informe</h3>
+              <p class="quiet">Il accueille la participation citoyenne, explique les pétitions et invite les citoyens à proposer leurs idées pour le développement régional.</p>
+            </div>
+            <div class="card">
+              <h3>GON Participe structure</h3>
+              <p class="quiet">Elle ne remplace pas la page actuelle. Elle l'augmente avec un parcours guidé, un suivi citoyen et un back-office administratif.</p>
+            </div>
+            <div class="card">
+              <h3>La Région pilote</h3>
+              <p class="quiet">Les délais, statuts, relances, doublons et sujets fréquents deviennent mesurables.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEligibility() {
+      if (!state.applicantType) {
+        state.applicantType = "citizen";
+      }
+      const list = questions[state.applicantType];
+      const current = list[state.eligibility.step];
+      const progress = state.eligibility.result ? 100 : Math.round(((state.eligibility.step + 1) / list.length) * 100);
+      const persona = state.applicantType === "association" ? "association" : "citoyen";
+
+      return `
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Assistant d'éligibilité</div>
+              <h2>Pré-vérification indicative pour ${persona}</h2>
+              <p class="quiet">Parcours dynamique inspiré des démarches administratives guidées. Il clarifie les conditions, sans décider à la place de l'administration.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary small" onclick="startEligibility('citizen')">Citoyen</button>
+              <button class="btn secondary small" onclick="startEligibility('association')">Association</button>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel question-card">
+              <div>
+                <div class="progress-track" aria-label="Progression du questionnaire">
+                  <div class="progress-fill" style="width:${progress}%"></div>
+                </div>
+                <p class="quiet" style="margin:10px 0 0;">Question ${state.eligibility.result ? list.length : state.eligibility.step + 1} sur ${list.length}</p>
+              </div>
+              ${state.eligibility.result ? renderEligibilityResult() : `
+                <h3>${escapeHtml(current.text)}</h3>
+                <div class="answer-list">
+                  ${current.answers.map((answer) => `
+                    <button class="answer-btn" onclick="answerEligibility('${answer.value}')">${escapeHtml(answer.label)}</button>
+                  `).join("")}
+                </div>
+                <div class="actions" style="margin-top:auto;">
+                  <button class="btn ghost" onclick="previousQuestion()" ${state.eligibility.step === 0 ? "disabled" : ""}>Revenir</button>
+                </div>
+              `}
+            </div>
+            <aside class="panel">
+              <h3>Conditions réelles intégrées</h3>
+              ${state.applicantType === "association" ? renderAssociationConditions() : renderCitizenConditions()}
+              <div class="notice warning" style="margin-top:16px;">
+                Ceci est une pré-vérification indicative. La décision finale appartient à l'administration.
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEligibilityResult() {
+      const result = state.eligibility.result;
+      return `
+        <div class="result-box ${result.level}">
+          <span class="status-pill ${result.level === "ok" ? "status-ok" : result.level === "missing" ? "status-current" : "status-danger"}">
+            ${result.level === "ok" ? "Favorable" : result.level === "missing" ? "Compléments à prévoir" : "Réorientation conseillée"}
+          </span>
+          <h3 style="margin-top:14px;">${escapeHtml(result.title)}</h3>
+          <p>${escapeHtml(result.text)}</p>
+          <p class="quiet">L'IA ou le système ne décident pas de la recevabilité. Le rôle du POC est d'aider à préparer un dossier plus clair et plus complet.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" onclick="setView('prepare')">Préparer mon dossier</button>
+          <button class="btn secondary" onclick="previousQuestion()">Modifier mes réponses</button>
+          <button class="btn ghost" onclick="setView('home')">Retour accueil</button>
+        </div>
+      `;
+    }
+
+    function renderCitizenConditions() {
+      return `
+        <ol class="legal-list">
+          <li>Résider dans la région concernée ou y exercer une activité économique, commerciale ou professionnelle.</li>
+          <li>Être inscrit sur les listes électorales générales.</li>
+          <li>Avoir un intérêt direct et commun dans la présentation de la pétition.</li>
+          <li>Réunir au moins 600 signataires électeurs de la région.</li>
+        </ol>
+      `;
+    }
+
+    function renderAssociationConditions() {
+      return `
+        <ol class="legal-list">
+          <li>Être reconnue et constituée au Maroc depuis plus de trois ans.</li>
+          <li>Fonctionner selon des principes démocratiques et ses statuts.</li>
+          <li>Être en conformité avec les lois et règlements en vigueur.</li>
+          <li>Avoir son siège ou une antenne sur le territoire régional.</li>
+          <li>Avoir une activité liée au sujet de la pétition.</li>
+        </ol>
+      `;
+    }
+
+    function renderPrepare() {
+      const completeness = getCompleteness();
+      const association = state.form.type === "association";
+      return `
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Préparation du dossier</div>
+              <h2>Préparer mon dossier</h2>
+              <p class="quiet">Le formulaire reste une simulation, mais il montre comment réduire les dépôts incomplets et les relances.</p>
+            </div>
+            <button class="btn secondary" onclick="fillDemoForm()">Remplir avec un exemple</button>
+          </div>
+
+          <div class="split">
+            <div class="panel">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Type de déposant</label>
+                  <select onchange="setField('type', this.value)">
+                    <option value="citoyen" ${state.form.type === "citoyen" ? "selected" : ""}>Citoyen</option>
+                    <option value="association" ${state.form.type === "association" ? "selected" : ""}>Association</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>${association ? "Nom de l'association" : "Nom complet"}</label>
+                  <input value="${escapeHtml(state.form.name)}" oninput="setField('name', this.value)" placeholder="${association ? "Association ..." : "Nom et prénom"}" />
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <input value="${escapeHtml(state.form.email)}" oninput="setField('email', this.value)" placeholder="adresse@email.ma" />
+                </div>
+                <div class="field">
+                  <label>Téléphone</label>
+                  <input value="${escapeHtml(state.form.phone)}" oninput="setField('phone', this.value)" placeholder="+212 ..." />
+                </div>
+                <div class="field">
+                  <label>Commune</label>
+                  <input value="${escapeHtml(state.form.commune)}" oninput="setField('commune', this.value)" placeholder="Guelmim, Assa, Sidi Ifni..." />
+                </div>
+                <div class="field">
+                  <label>Sujet principal</label>
+                  <select onchange="setField('topic', this.value)">
+                    ${topicOptions.map((topic) => `<option value="${topic}" ${state.form.topic === topic ? "selected" : ""}>${topic}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field full">
+                  <label>Objet de la pétition</label>
+                  <input value="${escapeHtml(state.form.object)}" oninput="setField('object', this.value)" placeholder="Ex: Amélioration du transport rural" />
+                </div>
+                <div class="field full">
+                  <label>Description de la demande</label>
+                  <textarea oninput="setField('description', this.value)" placeholder="Décrivez le problème, les habitants concernés et la demande au Conseil régional.">${escapeHtml(state.form.description)}</textarea>
+                </div>
+              </div>
+
+              ${renderAiAssistant()}
+
+              <div class="card" style="margin-top:16px; box-shadow:none;">
+                <h3>Pièces jointes simulées</h3>
+                <div class="check-list">
+                  ${renderCheck("signatures", "Liste des signatures")}
+                  ${association ? renderCheck("statutes", "Statuts de l'association") : renderCheck("identity", "Document d'identité ou justificatif")}
+                  ${association ? renderCheck("office", "Justificatif de siège ou antenne") : ""}
+                  ${renderCheck("other", "Autre document")}
+                </div>
+              </div>
+
+              <div class="notice warning" style="margin-top:16px;">
+                <label class="check-row" style="border:0; padding:0; background:transparent;">
+                  <input type="checkbox" ${state.form.consent ? "checked" : ""} onchange="setField('consent', this.checked)" />
+                  <span>Je consens à la collecte et au traitement de mes données personnelles dans le cadre de l'instruction de ma demande, conformément à la loi 08-09 relative à la protection des données à caractère personnel.</span>
+                </label>
+                <p style="margin:12px 0 0;">Les informations sensibles ne sont pas publiées automatiquement. Toute publication éventuelle est soumise à validation administrative.</p>
+              </div>
+
+              <div class="actions">
+                <button id="submitDossierBtn" class="btn primary" onclick="submitDossier()" ${state.form.consent ? "" : "disabled"}>Soumettre le dossier</button>
+                <button class="btn secondary" onclick="setView('track')">Voir le suivi mocké</button>
+              </div>
+            </div>
+
+            <aside class="panel sticky-side">
+              <h3>Complétude du dossier</h3>
+              <div id="completionPercent" class="completion-number">${completeness.percent}% <span>niveau indicatif</span></div>
+              <div class="progress-track">
+                <div id="completionFill" class="progress-fill" style="width:${completeness.percent}%"></div>
+              </div>
+              <p id="completionRaw" class="quiet" style="margin-top:12px;">Score réel simulé: ${completeness.raw}%. L'administration garde la décision finale.</p>
+              <h3 style="margin-top:18px;">Éléments manquants</h3>
+              <div id="missingList" class="missing-list">
+                ${completeness.missing.length ? completeness.missing.map((item) => `<div class="missing-item">${escapeHtml(item)}</div>`).join("") : `<div class="notice">Aucun élément manquant détecté dans cette simulation.</div>`}
+              </div>
+              <div class="notice" style="margin-top:16px;">
+                Le contrôle de complétude vise à réduire les mauvais dépôts, les relances et les délais, sans bloquer automatiquement le citoyen.
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCheck(key, label) {
+      return `
+        <label class="check-row">
+          <input type="checkbox" ${state.form.docs[key] ? "checked" : ""} onchange="setDoc('${key}', this.checked)" />
+          <span>${escapeHtml(label)}</span>
+        </label>
+      `;
+    }
+
+    function renderAiAssistant() {
+      return `
+        <div class="ai-box">
+          <h3>M'aider à formuler ma demande</h3>
+          <p class="quiet">Aide optionnelle à la rédaction. L'utilisateur peut accepter, modifier ou refuser. L'IA n'envoie jamais le dossier automatiquement.</p>
+          <textarea oninput="state.aiInput = this.value" placeholder="Écrivez une phrase simple.">${escapeHtml(state.aiInput)}</textarea>
+          <div class="actions">
+            <button class="btn secondary" onclick="generateAiText()">Reformuler en langage administratif</button>
+          </div>
+          ${state.aiOutput ? `
+            <div class="ai-output">
+              ${escapeHtml(state.aiOutput)}
+            </div>
+            <div class="actions">
+              <button class="btn primary small" onclick="acceptAiText()">Accepter</button>
+              <button class="btn secondary small" onclick="acceptAiText()">Accepter puis modifier</button>
+              <button class="btn ghost small" onclick="refuseAiText()">Refuser</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderConfirmation() {
+      const dossier = findCase(state.submittedCaseNumber);
+      return `
+        <section class="section">
+          <div class="panel">
+            <span class="status-pill status-ok">Dossier reçu</span>
+            <h2 style="margin-top:14px;">Votre dossier a été reçu.</h2>
+            <p class="lead">Vous recevrez une notification à chaque changement de statut.</p>
+            <div class="confirm-grid">
+              <div class="metric"><span>Numéro</span><strong>${dossier.number}</strong></div>
+              <div class="metric"><span>Date de dépôt</span><strong>${dossier.dateDepot}</strong></div>
+              <div class="metric"><span>Complétude</span><strong>${dossier.completion}%</strong></div>
+              <div class="metric"><span>Délai estimé</span><strong>5 jours ouvrés</strong></div>
+            </div>
+            <div class="notice">
+              Statut initial: <strong>Dossier reçu</strong>. Prochaine étape: <strong>Pré-vérification administrative</strong>.
+            </div>
+            <div class="actions">
+              <button class="btn primary" onclick="setView('track')">Suivre mon dossier</button>
+              <button class="btn secondary" onclick="setView('admin')">Voir côté administration</button>
+              <button class="btn ghost" onclick="setView('home')">Retour accueil</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTrack() {
+      const dossier = findCase();
+      return `
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Suivi citoyen</div>
+              <h2>Suivre mon dossier</h2>
+              <p class="quiet">Le déposant ne reste plus dans une boîte noire: chaque étape et chaque notification sont visibles.</p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel">
+              <div class="form-grid" style="margin-bottom:16px;">
+                <div class="field">
+                  <label>Numéro de dossier</label>
+                  <input value="${escapeHtml(state.trackingInput)}" oninput="updateTrackingInput(this.value)" placeholder="GP-2026-014" />
+                </div>
+                <div class="field" style="align-self:end;">
+                  <button class="btn primary" onclick="render()">Consulter</button>
+                </div>
+              </div>
+              ${dossier ? renderTimeline(dossier) : `<div class="empty-state">Aucun dossier trouvé pour ce numéro mocké.</div>`}
+            </div>
+
+            <aside class="panel">
+              <h3>Notifications citoyen</h3>
+              <div class="notifications">
+                ${renderNotifications(state.citizenNotifications)}
+              </div>
+              <div class="notice" style="margin-top:16px;">
+                Dans le POC réel, ces notifications pourront être envoyées par email, SMS ou WhatsApp selon les choix de la Région.
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTimeline(dossier) {
+      const activeIndex = workflowIndex(dossier.status);
+      const messages = [
+        "Votre dossier a bien été reçu et un numéro de suivi a été généré.",
+        "Un agent vérifie la complétude, l'orientation et la cohérence administrative du dossier.",
+        "Si nécessaire, l'administration demande une pièce ou une clarification au déposant.",
+        "L'administration examine si les conditions de recevabilité sont réunies.",
+        "Le service responsable analyse le fond de la demande.",
+        "Une décision administrative est préparée et tracée.",
+        "La réponse formelle est disponible pour le déposant."
+      ];
+      return `
+        <div class="notice" style="margin-bottom:16px;">
+          Dossier <strong>${dossier.number}</strong> - ${escapeHtml(dossier.subject)} - Statut actuel: <strong>${escapeHtml(dossier.status)}</strong>
+        </div>
+        <div class="timeline">
+          ${workflowSteps.map((step, index) => {
+            const status = index < activeIndex ? "done" : index === activeIndex ? "current" : "upcoming";
+            const label = status === "done" ? "terminé" : status === "current" ? "en cours" : "à venir";
+            const date = index <= activeIndex ? dossier.dateDepot : "à venir";
+            return `
+              <div class="timeline-item ${status}">
+                <div class="timeline-dot">${index + 1}</div>
+                <div class="timeline-body">
+                  <div class="timeline-meta">
+                    <span class="timeline-title">${step}</span>
+                    <span class="status-pill ${status === "done" ? "status-done" : status === "current" ? "status-current" : "status-upcoming"}">${label}</span>
+                    <span class="quiet">${date}</span>
+                  </div>
+                  <p class="quiet" style="margin:0;">${messages[index]}</p>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderNotifications(notifications) {
+      return notifications.map((notification) => `
+        <div class="notification">
+          <div class="date">${escapeHtml(notification.date)}</div>
+          <strong>${escapeHtml(notification.title)}</strong>
+          <p class="quiet" style="margin:0;">${escapeHtml(notification.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderAdmin() {
+      const dossier = selectedCase();
+      return `
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Espace administration</div>
+              <h2>Tableau de bord global</h2>
+              <p class="quiet">La vraie valeur côté Région: workflow, traçabilité, complétude, notifications et pilotage.</p>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              ${state.adminNotificationsOpen ? "" : `<button class="btn secondary" onclick="showAdminNotifications('side')">Afficher notifications</button>`}
+              <button class="btn secondary" onclick="setView('home')">Retour espace citoyen</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            ${renderKpi("Dossiers reçus", "42", "Volume entrant consolidé")}
+            ${renderKpi("Complets au dépôt", "68%", "Moins de relances")}
+            ${renderKpi("Incomplets", "32%", "File de compléments")}
+            ${renderKpi("Pré-vérification", "9", "À traiter sous délai")}
+            ${renderKpi("Recevables", "18", "Après examen humain")}
+            ${renderKpi("En instruction", "7", "Services responsables")}
+            ${renderKpi("Délai moyen", "12 j", "Objectif: -50% de délai")}
+            ${renderKpi("Relances évitées", "14", "Grâce au contrôle de complétude")}
+          </div>
+
+          <div class="grid admin-layout ${!state.adminNotificationsOpen || state.adminNotificationsDocked ? "one-col" : ""}">
+            <div class="grid">
+              <div class="panel">
+                <h3>Répartition par statut</h3>
+                <div class="status-bars">
+                  ${renderStatusBar("Dossiers reçus", 42, 100)}
+                  ${renderStatusBar("Pré-vérification", 9, 42)}
+                  ${renderStatusBar("Recevabilité", 18, 42)}
+                  ${renderStatusBar("Instruction", 7, 42)}
+                  ${renderStatusBar("Compléments", 8, 42)}
+                </div>
+              </div>
+
+              <div class="panel">
+                <h3>Liste des dossiers</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Numéro</th>
+                        <th>Type</th>
+                        <th>Sujet</th>
+                        <th>Commune</th>
+                        <th>Complétude</th>
+                        <th>Risque spam / doublon</th>
+                        <th>Statut</th>
+                        <th>Service</th>
+                        <th>Deadline</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${cases.map((item) => `
+                        <tr class="${item.number === dossier.number ? "active" : ""}">
+                          <td><strong>${item.number}</strong></td>
+                          <td>${item.type}</td>
+                          <td>${escapeHtml(item.subject)}</td>
+                          <td>${escapeHtml(item.commune)}</td>
+                          <td>${item.completion}%</td>
+                          <td>${renderRisk(item.risk)}</td>
+                          <td>${renderStatus(item.status)}</td>
+                          <td>${escapeHtml(item.service)}</td>
+                          <td>${escapeHtml(item.deadline)}</td>
+                          <td><button class="btn small secondary" onclick="selectCase('${item.number}')">Ouvrir</button></td>
+                        </tr>
+                      `).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              ${renderAdminDetail(dossier)}
+              ${renderComplianceBlock()}
+            </div>
+
+            ${state.adminNotificationsOpen && !state.adminNotificationsDocked ? renderAdminNotificationsPanel("side") : ""}
+          </div>
+          ${state.adminNotificationsOpen && state.adminNotificationsDocked ? renderAdminNotificationsPanel("bottom") : ""}
+        </section>
+        ${state.complementModal ? renderComplementModal() : ""}
+      `;
+    }
+
+    function renderAdminNotificationsPanel(position) {
+      const docked = position === "bottom";
+      return `
+        <aside class="panel admin-notification-panel ${docked ? "docked" : "sticky-side"}">
+          <div class="panel-title-row">
+            <h3>Notifications administration</h3>
+            <div class="panel-tools" aria-label="Actions du panneau notifications">
+              ${docked
+                ? `<button class="icon-btn" title="Remettre à droite" onclick="moveAdminNotificationsSide()">Droite</button>`
+                : `<button class="icon-btn" title="Déplacer en bas" onclick="moveAdminNotificationsDown()">Bas</button>`}
+              <button class="icon-btn" title="Fermer le panneau notifications" onclick="closeAdminNotifications()">X</button>
+            </div>
+          </div>
+          <div class="notifications">
+            ${renderNotifications(state.adminNotifications)}
+          </div>
+          <div class="notice" style="margin-top:16px;">
+            Dans le POC réel, ces notifications pourront être envoyées par email, SMS ou WhatsApp selon les choix de la Région.
+          </div>
+        </aside>
+      `;
+    }
+
+    function renderKpi(label, value, hint) {
+      return `
+        <div class="kpi-card">
+          <div class="label">${label}</div>
+          <div class="value">${value}</div>
+          <div class="hint">${hint}</div>
+        </div>
+      `;
+    }
+
+    function renderStatusBar(label, value, total) {
+      return `
+        <div class="bar-row">
+          <span>${label}</span>
+          <div class="bar"><span style="width:${Math.min(100, Math.round((value / total) * 100))}%"></span></div>
+          <strong>${value}</strong>
+        </div>
+      `;
+    }
+
+    function renderRisk(risk) {
+      const cls = risk === "faible" ? "risk-low" : risk === "moyen" ? "risk-medium" : "risk-high";
+      return `<span class="risk-pill ${cls}">${risk}</span>`;
+    }
+
+    function renderStatus(status) {
+      const normalized = String(status).toLowerCase();
+      const cls = normalized.includes("complément") || normalized.includes("pré") ? "status-current" : normalized.includes("non") ? "status-danger" : normalized.includes("recev") || normalized.includes("instruction") || normalized.includes("complet") ? "status-info" : "status-ok";
+      return `<span class="status-pill ${cls}">${escapeHtml(status)}</span>`;
+    }
+
+    function renderAdminDetail(dossier) {
+      return `
+        <div class="panel">
+          <div class="section-header" style="margin-bottom:12px;">
+            <div>
+              <div class="section-kicker">Fiche dossier administrative</div>
+              <h2 style="font-size:30px;">${dossier.number}</h2>
+            </div>
+            ${renderStatus(dossier.status)}
+          </div>
+
+          <div class="detail-grid">
+            ${detailField("Déposant", dossier.depositor)}
+            ${detailField("Type", dossier.type)}
+            ${detailField("Commune", dossier.commune)}
+            ${detailField("Sujet", dossier.subject)}
+            ${detailField("Service responsable", dossier.service)}
+            ${detailField("Agent assigné", dossier.agent)}
+            ${detailField("Deadline", dossier.deadline)}
+            ${detailField("Complétude", dossier.completion + "%")}
+            ${detailField("Description", dossier.description, true)}
+            ${detailField("Notes internes", dossier.notes, true)}
+            <div class="detail-field full">
+              <span>Documents fournis</span>
+              <div class="tag-list">${dossier.documents.map((doc) => `<span class="tag">${escapeHtml(doc)}</span>`).join("")}</div>
+            </div>
+            <div class="detail-field full">
+              <span>Documents manquants</span>
+              <div class="tag-list">${dossier.missing.length ? dossier.missing.map((doc) => `<span class="tag">${escapeHtml(doc)}</span>`).join("") : `<span class="tag">Aucun</span>`}</div>
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn secondary small" onclick="openComplementModal()">Demander un complément</button>
+            <button class="btn secondary small" onclick="adminAction('complete')">Marquer comme complet</button>
+            <button class="btn secondary small" onclick="adminAction('eligibility')">Envoyer en recevabilité</button>
+            <button class="btn secondary small" onclick="adminAction('reject')">Déclarer non recevable</button>
+            <button class="btn secondary small" onclick="adminAction('instruction')">Envoyer en instruction</button>
+            <button class="btn secondary small" onclick="adminAction('assign')">Assigner à un service</button>
+            <button class="btn secondary small" onclick="adminAction('response')">Préparer réponse formelle</button>
+            <button class="btn dark small" onclick="adminAction('close')">Clôturer</button>
+          </div>
+
+          <div class="grid two" style="margin-top:16px;">
+            <div class="card" style="box-shadow:none;">
+              <h3>Aide anti-spam et doublons</h3>
+              ${renderRisk(dossier.risk)}
+              <ul class="plain-list" style="margin-top:10px;">
+                ${dossier.riskReasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join("")}
+              </ul>
+              <h3 style="margin-top:14px;">Raisons possibles surveillées</h3>
+              <ul class="plain-list">
+                <li>Email déjà utilisé récemment.</li>
+                <li>Téléphone déjà utilisé récemment.</li>
+                <li>Objet très similaire à un dossier existant.</li>
+                <li>Même commune et même sujet.</li>
+                <li>Pièces jointes manquantes.</li>
+                <li>Texte trop court ou incohérent.</li>
+              </ul>
+              <div class="notice danger" style="margin-top:12px;">
+                Le système ne bloque pas automatiquement le dépôt. Il signale le risque à l'agent pour modération humaine. Aucune demande n'est rejetée automatiquement par l'IA.
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;">
+              <h3>Historique et traçabilité</h3>
+              <div class="history">
+                ${dossier.history.map((item) => `
+                  <div class="history-item"><strong>${escapeHtml(item.date)}</strong><br />${escapeHtml(item.text)}</div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function detailField(label, value, full = false) {
+      return `
+        <div class="detail-field ${full ? "full" : ""}">
+          <span>${label}</span>
+          ${escapeHtml(value)}
+        </div>
+      `;
+    }
+
+    function renderComplementModal() {
+      return `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Demander un complément">
+          <div class="modal">
+            <div class="section-header" style="margin-bottom:12px;">
+              <div>
+                <div class="section-kicker">Gestion des compléments</div>
+                <h2 style="font-size:28px;">Demander un complément</h2>
+              </div>
+              <button class="btn ghost small" onclick="closeComplementModal()">Fermer</button>
+            </div>
+            <div class="field">
+              <label>Type de complément demandé</label>
+              <select onchange="setComplement('type', this.value)">
+                ${["Liste des signatures", "Justificatif d'identité", "Statuts de l'association", "Justificatif de siège", "Clarification du sujet", "Autre"].map((item) => `
+                  <option value="${item}" ${state.complement.type === item ? "selected" : ""}>${item}</option>
+                `).join("")}
+              </select>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label>Message au déposant</label>
+              <textarea oninput="setComplement('message', this.value)">${escapeHtml(state.complement.message)}</textarea>
+            </div>
+            <div class="actions">
+              <button class="btn primary" onclick="sendComplementRequest()">Envoyer notification</button>
+              <button class="btn secondary" onclick="closeComplementModal()">Annuler</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderComplianceBlock() {
+      return `
+        <div class="panel">
+          <div class="section-kicker">Confiance et conformité</div>
+          <h2 style="font-size:30px;">Sécurité visible dans la démo</h2>
+          <div class="trust-grid">
+            ${trustCard("Consentement explicite", "La clause loi 08-09 est obligatoire avant dépôt.")}
+            ${trustCard("Données sensibles protégées", "Aucune publication automatique des données personnelles.")}
+            ${trustCard("Rôles séparés", "Citoyen, agent et superviseur sont distingués dans le workflow cible.")}
+            ${trustCard("Journal d'audit", "Chaque action administrative apparaît dans l'historique.")}
+            ${trustCard("Anti-doublon assisté", "Le score signale un risque, sans rejet automatique.")}
+            ${trustCard("Modération humaine", "Toute décision reste sous responsabilité administrative.")}
+            ${trustCard("Archivage interne", "Export possible pour conservation et pilotage interne.")}
+            ${trustCard("Loi 08-09", "Traitement des données personnelles dans un cadre déclaré et maîtrisé.")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrust() {
+      return `
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Confiance et conformité</div>
+              <h2>Un POC responsable, pas une décision automatique</h2>
+              <p class="quiet">La démo montre les garde-fous nécessaires pour une participation citoyenne traçable, mesurable et pilotable.</p>
+            </div>
+            <span class="poc-badge">Démo POC - données simulées</span>
+          </div>
+          ${renderComplianceBlock()}
+          <div class="panel" style="margin-top:16px;">
+            <h3>Limites assumées de la démo</h3>
+            <div class="grid two">
+              <div class="notice">
+                La démo simule le dépôt de dossier, le suivi, les notifications, l'espace admin, le workflow et la détection de doublons/spam.
+              </div>
+              <div class="notice warning">
+                Elle ne prétend pas faire de vraie authentification, de vraie vérification d'identité, d'envoi SMS réel, de stockage sécurisé réel ou de décision administrative automatique.
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function trustCard(title, text) {
+      return `
+        <div class="trust-card">
+          <strong>${title}</strong>
+          <p class="quiet" style="margin:0;">${text}</p>
+        </div>
+      `;
+    }
+
+    window.setView = setView;
+    window.startEligibility = startEligibility;
+    window.answerEligibility = answerEligibility;
+    window.previousQuestion = previousQuestion;
+    window.setField = setField;
+    window.setDoc = setDoc;
+    window.fillDemoForm = fillDemoForm;
+    window.generateAiText = generateAiText;
+    window.acceptAiText = acceptAiText;
+    window.refuseAiText = refuseAiText;
+    window.submitDossier = submitDossier;
+    window.updateTrackingInput = updateTrackingInput;
+    window.selectCase = selectCase;
+    window.openComplementModal = openComplementModal;
+    window.closeComplementModal = closeComplementModal;
+    window.setComplement = setComplement;
+    window.sendComplementRequest = sendComplementRequest;
+    window.adminAction = adminAction;
+    window.closeAdminNotifications = closeAdminNotifications;
+    window.showAdminNotifications = showAdminNotifications;
+    window.moveAdminNotificationsDown = moveAdminNotificationsDown;
+    window.moveAdminNotificationsSide = moveAdminNotificationsSide;
+    window.state = state;
+
+    render();
+  </script>
+</body>
+</html>
